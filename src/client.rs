@@ -14,6 +14,7 @@ use tracing::{debug, error, info, warn};
 
 use crate::cache::Cache;
 use crate::config::{Config, NonEmptyString};
+use crate::instance_lock::InstanceLock;
 use crate::ip::{IpUpdate, IpVersion};
 use crate::ip_lookup;
 
@@ -40,10 +41,12 @@ pub struct Client {
     cache: Cache,
     request: HttpClient,
     shutdown: CancellationToken,
+    _instance_lock: InstanceLock,
 }
 
 impl Client {
     pub fn new(config: Config) -> Result<Arc<Client>> {
+        let instance_lock = InstanceLock::acquire(&config.cache_path)?;
         let client = InnerHttpClient::builder()
             .timeout(config.timeout.get())
             .connect_timeout(config.connect_timeout.get())
@@ -62,6 +65,7 @@ impl Client {
             request,
             shutdown: CancellationToken::new(),
             config,
+            _instance_lock: instance_lock,
         }))
     }
 

@@ -17,6 +17,7 @@ const CONFIG_PATH: &str = "/etc/ddrs/config.toml";
 mod cache;
 mod client;
 mod config;
+mod instance_lock;
 mod ip;
 mod ip_lookup;
 mod providers;

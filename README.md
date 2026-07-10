@@ -27,7 +27,7 @@ The configuration file is in [TOML](https://toml.io/en/) format. The default loc
 * `interval` - Interval to run the update loop (default: `60s`)
 * `timeout` - Total request timeout for HTTP requests (default: `10s`)
 * `connect_timeout` - Connect timeout for HTTP requests (default: `5s`)
-* `cache_path` - Path to the cache directory for storing last known IP update (default: `/var/cache/ddrs`)
+* `cache_path` - Path to the directory containing the last-known IP cache and `ddrs.lock` advisory lock file (default: `/var/cache/ddrs`)
 * `retries` - Number of retries for IP lookup and provider requests (default: `1`)
 * `dry_run` - Fetch the IP address but do not update the DNS records
 * `http_lookup_quorum` - Number of matching HTTP lookup responses required before accepting an IP address; must be at least a majority of the selected lookup URLs and no greater than the URL count (default: `2`)

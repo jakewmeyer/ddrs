@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added configurable HTTP request and connect timeouts
 - Added `ident.me` as a default HTTP IP lookup endpoint
 - Added HTTP lookup quorum support before DNS provider updates
+- Added an OS-level advisory lock to prevent concurrent clients sharing a cache directory
 
 ### Changed
 

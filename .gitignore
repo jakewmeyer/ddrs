@@ -1,5 +1,10 @@
+### DDRS ###
+cache.ddrs
+ddrs.lock
+
 ### config ###
 config.toml
+NOTES.md
 
 ### dotenv ###
 .env
